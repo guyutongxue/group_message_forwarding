@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiProxyRouteImport } from './routes/api/proxy'
 import { Route as ApiNapcatRouteImport } from './routes/api/napcat'
+import { Route as ApiMessagesRouteImport } from './routes/api/messages'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProxyRoute = ApiProxyRouteImport.update({
+  id: '/api/proxy',
+  path: '/api/proxy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiNapcatRoute = ApiNapcatRouteImport.update({
@@ -22,31 +29,44 @@ const ApiNapcatRoute = ApiNapcatRouteImport.update({
   path: '/api/napcat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMessagesRoute = ApiMessagesRouteImport.update({
+  id: '/api/messages',
+  path: '/api/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/messages': typeof ApiMessagesRoute
   '/api/napcat': typeof ApiNapcatRoute
+  '/api/proxy': typeof ApiProxyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/messages': typeof ApiMessagesRoute
   '/api/napcat': typeof ApiNapcatRoute
+  '/api/proxy': typeof ApiProxyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/messages': typeof ApiMessagesRoute
   '/api/napcat': typeof ApiNapcatRoute
+  '/api/proxy': typeof ApiProxyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/napcat'
+  fullPaths: '/' | '/api/messages' | '/api/napcat' | '/api/proxy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/napcat'
-  id: '__root__' | '/' | '/api/napcat'
+  to: '/' | '/api/messages' | '/api/napcat' | '/api/proxy'
+  id: '__root__' | '/' | '/api/messages' | '/api/napcat' | '/api/proxy'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiMessagesRoute: typeof ApiMessagesRoute
   ApiNapcatRoute: typeof ApiNapcatRoute
+  ApiProxyRoute: typeof ApiProxyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +78,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/proxy': {
+      id: '/api/proxy'
+      path: '/api/proxy'
+      fullPath: '/api/proxy'
+      preLoaderRoute: typeof ApiProxyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/napcat': {
       id: '/api/napcat'
       path: '/api/napcat'
@@ -65,12 +92,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiNapcatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/messages': {
+      id: '/api/messages'
+      path: '/api/messages'
+      fullPath: '/api/messages'
+      preLoaderRoute: typeof ApiMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiMessagesRoute: ApiMessagesRoute,
   ApiNapcatRoute: ApiNapcatRoute,
+  ApiProxyRoute: ApiProxyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

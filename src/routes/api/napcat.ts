@@ -81,15 +81,13 @@ interface OB11GroupMessageEvent extends OB11BaseMessageEvent {
   };
 }
 
-const TARGET_GROUP_ID = 884686058;
-
 const isTargetGroupEvent = (obj: any): obj is OB11GroupMessageEvent => {
   const event = obj as OneBotEvent;
   if (event?.post_type !== EventType.MESSAGE) return false;
   const msgEvent = obj as OB11BaseMessageEvent;
   if (msgEvent?.message_type !== "group") return false;
   const groupMsgEvent = msgEvent as OB11GroupMessageEvent;
-  return groupMsgEvent?.group_id === TARGET_GROUP_ID;
+  return groupMsgEvent?.group_id === Number(process.env.TARGET_GROUP_ID);
 };
 
 const isRecall = (obj: any): obj is OB11GroupRecallNoticeEvent => {
@@ -102,7 +100,7 @@ const isRecall = (obj: any): obj is OB11GroupRecallNoticeEvent => {
   const recallEvent = groupNoticeEvent as OB11GroupRecallNoticeEvent;
   return (
     recallEvent?.notice_type === "group_recall" &&
-    groupNoticeEvent.group_id === TARGET_GROUP_ID
+    groupNoticeEvent.group_id === Number(process.env.TARGET_GROUP_ID)
   );
 };
 
@@ -116,7 +114,7 @@ const isEssence = (obj: any): obj is OB11GroupEssenceEvent => {
   const essenceEvent = groupNoticeEvent as OB11GroupEssenceEvent;
   return (
     essenceEvent?.notice_type === "essence" &&
-    groupNoticeEvent.group_id === TARGET_GROUP_ID
+    groupNoticeEvent.group_id === Number(process.env.TARGET_GROUP_ID)
   );
 };
 
