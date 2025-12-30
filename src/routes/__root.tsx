@@ -27,7 +27,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Flexible Fairy Forwarding",
+        title: "Group Message Forwarding",
       },
     ],
     links: [
